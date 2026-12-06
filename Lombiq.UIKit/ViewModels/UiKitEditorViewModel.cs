@@ -146,7 +146,7 @@ public class UiKitEditorViewModel : ShapeViewModel
         return hint;
     }
 
-    public string GetBlockIdWithFallback(string id = null, string blockName = null)
+    public string GetBlockIdWithFallback(string? id = null, string? blockName = null)
     {
         blockName ??= Type switch
         {
