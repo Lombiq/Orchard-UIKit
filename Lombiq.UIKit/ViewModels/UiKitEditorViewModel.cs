@@ -71,13 +71,13 @@ public class UiKitEditorViewModel : ShapeViewModel
         return label;
     }
 
-    public TagBuilder GenerateInput(IHtmlGenerator htmlGenerator, params string[] additionalClasses) =>
+    public TagBuilder GenerateInput(IHtmlGenerator htmlGenerator, params string?[] additionalClasses) =>
         GenerateInput(htmlGenerator, additionalAttributes: null, additionalClasses);
 
     public TagBuilder GenerateInput(
         IHtmlGenerator htmlGenerator,
         IDictionary<string, object>? additionalAttributes,
-        params string[] additionalClasses)
+        params string?[] additionalClasses)
     {
         var inputAttributes = new Dictionary<string, object>();
 
@@ -104,7 +104,9 @@ public class UiKitEditorViewModel : ShapeViewModel
         }
 
         var bootstrapClass = Type == EditorTypes.Checkbox ? "form-check-input" : "form-control";
-        var inputClasses = new[] { InputClasses ?? string.Empty, bootstrapClass }.Concat(additionalClasses);
+        var inputClasses = new[] { InputClasses, bootstrapClass }
+            .Concat(additionalClasses)
+            .OfType<string>();
 
         var tagBuilder = Type == EditorTypes.Checkbox
             ? htmlGenerator.GenerateCheckBox(

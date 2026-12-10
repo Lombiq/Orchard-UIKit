@@ -25,7 +25,7 @@
 
     @viewModel.GenerateHintBefore()
 
-    @viewModel.GenerateInput(HtmlGenerator, inputAttributes, DropdownInputClass, viewModel.InputClasses ?? string.Empty)
+    @viewModel.GenerateInput(HtmlGenerator, inputAttributes, DropdownInputClass, viewModel.InputClasses)
     <div asp-validation-class-for="@viewModel.For">
         <div id="@containerId" class="@DropdownButtonContainerClass dropdown">
             <button class="btn btn-sm dropdown-toggle @DropdownButtonClass @defaultData.DataClass"
