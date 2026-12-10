@@ -17,7 +17,7 @@
         (Model as IEnumerable)?.CastWhere<object>().SelectWhere(item => item.ToString()) ??
         [];
 
-    object NotEmpty(object item)
+    object? NotEmpty(object? item)
     {
         var text = item is IHtmlContent htmlContent ? htmlContent.Html() : item?.ToString();
         return string.IsNullOrWhiteSpace(text) ? null : item;
@@ -70,7 +70,7 @@
             foreach (var parts in links.CastWhere<ITuple>(link => link.Length > 1))
             {
                 var linkUrl = parts[0]?.ToString() ?? string.Empty;
-                object linkText = parts[1];
+                var linkText = parts[1];
 
                 <a href="@(string.IsNullOrWhiteSpace(linkUrl) ? "#" : Url.Content(linkUrl))" class="card-link">@linkText</a>
             }
