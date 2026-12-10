@@ -12,25 +12,25 @@ public class BootstrapSplitButtonTagHelper : TagHelper
     private readonly IShapeFactory _shapeFactory;
 
     [HtmlAttributeName("type")]
-    public string Type { get; set; }
+    public string? Type { get; set; }
 
     [HtmlAttributeName("text")]
-    public string Text { get; set; }
+    public string? Text { get; set; }
 
     [HtmlAttributeName("class")]
-    public string WrapperClasses { get; set; }
+    public string? WrapperClasses { get; set; }
 
     [HtmlAttributeName("button-classes")]
-    public string ButtonClasses { get; set; }
+    public string? ButtonClasses { get; set; }
 
     [HtmlAttributeName("toggle-classes")]
-    public string ToggleClasses { get; set; }
+    public string? ToggleClasses { get; set; }
 
     [HtmlAttributeName("dropdown-classes")]
-    public string DropdownClasses { get; set; }
+    public string? DropdownClasses { get; set; }
 
     [HtmlAttributeName("options")]
-    public IEnumerable<(string Url, string Text)> Options { get; set; }
+    public IEnumerable<(string Url, string Text)>? Options { get; set; }
 
     public BootstrapSplitButtonTagHelper(IDisplayHelper displayHelper, IShapeFactory factory)
     {
@@ -41,13 +41,13 @@ public class BootstrapSplitButtonTagHelper : TagHelper
     public override async Task ProcessAsync(TagHelperContext context, TagHelperOutput output)
     {
         IShape shape = await _shapeFactory.New.BootstrapSplitButton(
-            Type: Type,
-            Text: Text,
-            WrapperClasses: WrapperClasses,
-            ButtonClasses: ButtonClasses,
-            ToggleClasses: ToggleClasses,
-            DropdownClasses: DropdownClasses,
-            Options: Options);
+            Type: Type ?? "primary",
+            Text: Text ?? string.Empty,
+            WrapperClasses: WrapperClasses ?? string.Empty,
+            ButtonClasses: ButtonClasses ?? string.Empty,
+            ToggleClasses: ToggleClasses ?? string.Empty,
+            DropdownClasses: DropdownClasses ?? string.Empty,
+            Options: Options ?? []);
         var content = await _displayHelper.ShapeExecuteAsync(shape);
 
         output.TagName = null;
