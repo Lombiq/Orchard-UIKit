@@ -46,7 +46,7 @@ public class UiKitEditorViewModel : ShapeViewModel
 
     public bool IsLabelEmpty() => LabelPosition == LabelPosition.None || string.IsNullOrWhiteSpace(Label?.Value);
 
-    public TagBuilder GenerateLabel(IHtmlGenerator htmlGenerator, params string[] additionalClasses)
+    public TagBuilder? GenerateLabel(IHtmlGenerator htmlGenerator, params string[] additionalClasses)
     {
         if (IsLabelEmpty() || Label is not { } labelContent) return null;
 
@@ -76,7 +76,7 @@ public class UiKitEditorViewModel : ShapeViewModel
 
     public TagBuilder GenerateInput(
         IHtmlGenerator htmlGenerator,
-        IDictionary<string, object> additionalAttributes,
+        IDictionary<string, object>? additionalAttributes,
         params string[] additionalClasses)
     {
         var inputAttributes = new Dictionary<string, object>();
@@ -129,10 +129,10 @@ public class UiKitEditorViewModel : ShapeViewModel
         return tagBuilder;
     }
 
-    public TagBuilder GenerateHintBefore() => GenerateHint(HintPosition.BeforeInput);
-    public TagBuilder GenerateHintAfter() => GenerateHint(HintPosition.AfterInput);
+    public TagBuilder? GenerateHintBefore() => GenerateHint(HintPosition.BeforeInput);
+    public TagBuilder? GenerateHintAfter() => GenerateHint(HintPosition.AfterInput);
 
-    public TagBuilder GenerateHint(HintPosition expectedHintPosition)
+    public TagBuilder? GenerateHint(HintPosition expectedHintPosition)
     {
         if (HintPosition != expectedHintPosition) return null;
 
