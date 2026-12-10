@@ -106,7 +106,7 @@ public class UiKitEditorViewModel : ShapeViewModel
         var bootstrapClass = Type == EditorTypes.Checkbox ? "form-check-input" : "form-control";
         var inputClasses = new[] { InputClasses, bootstrapClass }
             .Concat(additionalClasses)
-            .OfType<string>();
+            .NotNull();
 
         var tagBuilder = Type == EditorTypes.Checkbox
             ? htmlGenerator.GenerateCheckBox(
