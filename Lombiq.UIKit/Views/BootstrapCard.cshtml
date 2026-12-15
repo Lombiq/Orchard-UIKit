@@ -1,3 +1,4 @@
+@using Lombiq.HelpfulLibraries.Common.Utilities
 @using Microsoft.AspNetCore.Html
 @using Microsoft.AspNetCore.Mvc.Localization
 @using OrchardCore.DisplayManagement
@@ -9,8 +10,7 @@
     var imageAlt = string.IsNullOrWhiteSpace($"{Model.Alt}")
         ? image?.Split('/')[^1].Split('?')[0]
         : Model.Alt;
-    var imageBottom = Model.ImageBottom == true ||
-        (bool.TryParse($"{Model.ImageBottom}", out var imageBottomBool) && imageBottomBool);
+    var imageBottom = Model.ImageBottom == true || ConversionHelpers.IsTrue($"{Model.ImageBottom}");
 
     var classes =
         (Model as IShape)?.Classes ??
