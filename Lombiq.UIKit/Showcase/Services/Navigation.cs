@@ -15,7 +15,8 @@ public class Navigation : MainMenuNavigationProviderBase
 
     protected override void Build(NavigationBuilder builder)
     {
-        var context = _hca.HttpContext;
+        if (_hca.HttpContext is not { } context) return;
+
         builder
             .Add(T["UI Kit"], builder => builder
                 .Add(T["Showcase"], itemBuilder => itemBuilder

@@ -27,7 +27,7 @@ public sealed class HtmlTitlePart : ContentPart
     /// name="headingLevel"/> with an optional <c>class=""</c> attribute containing <paramref name="classes"/>. In this
     /// case block elements like <c>&lt;div&gt;</c> and <c>&lt;p&gt;</c> are also stripped out.
     /// </returns>
-    public static Task<string> GetHtmlAsync(string html, int headingLevel = 1, string classes = null)
+    public static Task<string> GetHtmlAsync(string html, int headingLevel = 1, string? classes = null)
     {
         var node = HtmlHelper.ParseHtmlFragment(html);
         var containsHeaderElement = node
