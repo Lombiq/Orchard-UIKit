@@ -6,7 +6,7 @@
     var viewModel = (UiKitEditorViewModel)Model.ViewModel;
 
     var inputAttributes = new Dictionary<string, object> { ["type"] = "hidden" };
-    var defaultData = viewModel.DropdownData.FirstOrDefault(data => data.DataState.Equals(viewModel.For.Model)) ?? new();
+    var defaultData = viewModel.DropdownData.FirstOrDefault(data => data.DataState?.Equals(viewModel.For.Model) == true) ?? new();
 
     var buttonId = UiKitEditorViewModel.WithUniqueFallback(viewModel.ButtonId, DropdownButtonClass);
     var containerId = string.IsNullOrWhiteSpace(viewModel.ButtonContainerId)
