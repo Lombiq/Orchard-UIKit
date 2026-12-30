@@ -5,6 +5,6 @@ namespace Lombiq.UIKit.Models;
 
 public class BootstrapAccordionItem
 {
-    public LocalizedHtmlString Title { get; set; }
-    public IShape Shape { get; set; }
+    public required LocalizedHtmlString Title { get; set; }
+    public required IShape Shape { get; set; }
 }

@@ -18,8 +18,7 @@ public static class AttributeExtension
     public static bool RequiredAttributeExists(this ModelMetadata metaData) =>
         (!metaData.ModelType.IsValueType && metaData.IsRequired)
         || (metaData.ModelType.IsValueType &&
-            System.Attribute.IsDefined(
-                metaData.ContainerType.GetProperty(metaData.PropertyName),
-                typeof(RequiredAttribute),
-                inherit: false));
+            !string.IsNullOrEmpty(metaData.PropertyName) &&
+            metaData.ContainerType?.GetProperty(metaData.PropertyName) is { } propertyInfo &&
+            System.Attribute.IsDefined(propertyInfo, typeof(RequiredAttribute), inherit: false));
 }

@@ -12,28 +12,28 @@ public enum Status
 public class ShowcaseViewModel
 {
     [Required]
-    public string TextBox1 { get; set; }
-    public string TextBox2 { get; set; }
-    public string TextBox3 { get; set; }
+    public string TextBox1 { get; set; } = string.Empty;
+    public string TextBox2 { get; set; } = string.Empty;
+    public string TextBox3 { get; set; } = string.Empty;
 
     [Required]
-    public string TextBox4 { get; set; }
-    public string TextBox5 { get; set; }
+    public string TextBox4 { get; set; } = string.Empty;
+    public string TextBox5 { get; set; } = string.Empty;
 
     [Required]
-    public string TextBox6 { get; set; }
-    public string TextBox7 { get; set; }
-    public string TextBox8 { get; set; }
-    public string TextBox9 { get; set; }
-    public string TextBox10 { get; set; }
-    public string TextBox11 { get; set; }
+    public string TextBox6 { get; set; } = string.Empty;
+    public string TextBox7 { get; set; } = string.Empty;
+    public string TextBox8 { get; set; } = string.Empty;
+    public string TextBox9 { get; set; } = string.Empty;
+    public string TextBox10 { get; set; } = string.Empty;
+    public string TextBox11 { get; set; } = string.Empty;
 
     [Required]
-    public string TextBox1Disabled { get; set; }
-    public string TextBox2Disabled { get; set; }
-    public string TextBox3Disabled { get; set; }
-    public string TextBox4Disabled { get; set; }
-    public string TextBox5Disabled { get; set; }
+    public string TextBox1Disabled { get; set; } = string.Empty;
+    public string TextBox2Disabled { get; set; } = string.Empty;
+    public string TextBox3Disabled { get; set; } = string.Empty;
+    public string TextBox4Disabled { get; set; } = string.Empty;
+    public string TextBox5Disabled { get; set; } = string.Empty;
 
     [Required]
     public bool CheckboxFalse1 { get; set; }
