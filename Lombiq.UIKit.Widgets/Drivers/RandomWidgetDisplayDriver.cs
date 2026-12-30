@@ -39,8 +39,11 @@ public class RandomWidgetDisplayDriver : ContentPartDisplayDriver<RandomWidget>
         T = localizer;
     }
 
-    public override IDisplayResult? Display(RandomWidget part, BuildPartDisplayContext context) =>
-        part.Count == 0 ? null : Initialize<RandomWidgetDisplayViewModel>(nameof(RandomWidget), async viewModel =>
+    public override IDisplayResult? Display(RandomWidget part, BuildPartDisplayContext context)
+    {
+        if (part.Count == 0) return null;
+
+        return Initialize<RandomWidgetDisplayViewModel>(nameof(RandomWidget), async viewModel =>
         {
             // This randomization doesn't need to be cryptographically secure, so we can use this System.Random wrapper.
             // We use an arbitrary constant seed in case this is a UI test, to avoid repeatability issues.
@@ -74,6 +77,7 @@ public class RandomWidgetDisplayDriver : ContentPartDisplayDriver<RandomWidget>
                     part.GroupId ?? string.Empty));
         })
         .PlaceInContent();
+    }
 
     public override IDisplayResult Edit(RandomWidget part, BuildPartEditorContext context) =>
         Initialize<RandomWidgetEditorViewModel>(nameof(RandomWidget) + "_Edit", async viewModel =>
@@ -92,12 +96,10 @@ public class RandomWidgetDisplayDriver : ContentPartDisplayDriver<RandomWidget>
         var viewModel = await context.CreateModelMaybeAsync<RandomWidgetEditorViewModel>(Prefix, () => Task.FromResult(true));
         if (viewModel == null) return await EditAsync(part, context);
 
-        viewModel.SelectedContentTypes =
-            context.Updater.ModelState.TryGetValue(
-                $"{Prefix}.{nameof(RandomWidgetEditorViewModel.SelectedContentTypes)}",
-                out var selected)
-                ? (selected.AttemptedValue?.SplitByCommas() ?? [])
-                : [];
+        var selectedContentTypesKey = $"{Prefix}.{nameof(RandomWidgetEditorViewModel.SelectedContentTypes)}";
+        viewModel.SelectedContentTypes = context.Updater.ModelState.TryGetValue(selectedContentTypesKey, out var selected)
+            ? selected.AttemptedValue?.SplitByCommas() ?? []
+            : [];
 
         if (viewModel.Count < 0) viewModel.Count = -1;
 

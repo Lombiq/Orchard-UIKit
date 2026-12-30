@@ -48,7 +48,7 @@ public sealed class HtmlTitlePart : ContentPart
 
         foreach (var element in elements)
         {
-            var parent = element.ParentElement!;
+            var parent = element.ParentElement;
 
             foreach (var child in element.ChildNodes.ToList())
             {

@@ -13,6 +13,6 @@ using OrchardCore.Modules.Manifest;
         "Lombiq.HelpfulExtensions.ContentTypes",
         "OrchardCore.ContentFields",
         "OrchardCore.Media",
-        "OrchardCore.Queries"
-        ]
+        "OrchardCore.Queries",
+    ]
 )]
